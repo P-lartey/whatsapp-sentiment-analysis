@@ -7,3 +7,7 @@ psycopg2-binary
 emoji
 streamlit
 plotly
+matplotlib
+jupyter
+nbformat
+nbconvert

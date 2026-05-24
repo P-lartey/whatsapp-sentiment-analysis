@@ -85,21 +85,21 @@ flowchart LR
 
 ```text
 whatsapp-sentiment-analysis/
-├── chat.txt                 # WhatsApp export (you provide)
-├── parser.py                # Parse timestamps, senders, messages
-├── preprocess.py            # Clean and tokenize text
-├── sentiment.py             # VADER sentiment scoring
-├── database.py              # PostgreSQL persistence
-├── main.py                  # End-to-end pipeline entry point
-├── dashboard.py             # Streamlit visualization app
-├── requirements.txt         # Python dependencies
-├── schema.sql               # PostgreSQL table definitions
-├── docker-compose.yml       # Local PostgreSQL via Docker
-├── README.md
-├── .gitignore
+├── whatsapp_sentiment.py              # All-in-one script (code + terminal output + charts)
+├── whatsapp_sentiment_analysis.ipynb  # Notebook: code + output + graphs per section (GitHub-friendly)
+├── chat.txt                           # WhatsApp export (you provide, not in repo)
+├── parser.py, preprocess.py, ...      # Modular pipeline (optional)
+├── dashboard.py                       # Streamlit app
+├── requirements.txt
 └── outputs/
-    ├── parsed_chat.csv      # Parsed messages only
-    └── final_output.csv     # Full results with sentiment
+    ├── parsed_chat.csv
+    ├── final_output.csv
+    └── charts/
+        ├── sentiment_distribution.png
+        ├── sentiment_pie.png
+        ├── top_senders.png
+        ├── sentiment_trend_over_time.png
+        └── active_users_positive_negative.png
 ```
 
 ---
@@ -130,12 +130,15 @@ pip install -r requirements.txt
 # 4. Place your WhatsApp export as chat.txt in the project root
 #    (or copy sample_chat.txt to chat.txt to try the demo)
 
-# 5. Run the pipeline
-python main.py
-
-# 6. (Optional) Launch dashboard
-streamlit run dashboard.py
+# 5. Run (choose one)
+python whatsapp_sentiment.py                              # single file + terminal output + charts
+jupyter notebook whatsapp_sentiment_analysis.ipynb          # code + output + graphs in each cell (recommended for GitHub)
+streamlit run dashboard.py                                # interactive dashboard
 ```
+
+### View on GitHub (code + output + graphs)
+
+Open **`whatsapp_sentiment_analysis.ipynb`** on GitHub — each section shows the **code** and its **output** (tables and charts) directly beneath it.
 
 ---
 
