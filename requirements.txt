@@ -1,0 +1,9 @@
+pandas
+nltk
+textblob
+vaderSentiment
+sqlalchemy
+psycopg2-binary
+emoji
+streamlit
+plotly
