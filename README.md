@@ -128,6 +128,7 @@ python -m venv venv
 pip install -r requirements.txt
 
 # 4. Place your WhatsApp export as chat.txt in the project root
+#    (or copy sample_chat.txt to chat.txt to try the demo)
 
 # 5. Run the pipeline
 python main.py
